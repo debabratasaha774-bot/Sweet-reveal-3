@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Reveal</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0b1120;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 25px;
+      width: 85%;
+      max-width: 350px;
+      text-align: center;
+      border-radius: 22px;
+      backdrop-filter: blur(20px);
+    }
+
+    .title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff7bd5, #8b8bff);
+      color: white;
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 25px;
+      opacity: 0.6;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hidden music -->
+  <audio id="bgMusic" autoplay>
+    <source src="https://dl.mr-jatt.im/siteuploads/files/sfd64/16205/Haseen_MP3_Song.mp3" type="audio/mp3">
+  </audio>
+
+  <div class="card">
+    <div class="title">👋 I have a little secret for you…</div>
+
+    <p>And trust me… only YOU deserve this ✨</p>
+
+    <button class="btn" onclick="closeModal()">Close</button>
+
+    <div class="footer">— amitandshreya</div>
+  </div>
+
+  <script>
+    function closeModal() {
+      document.querySelector(".card").style.display = "none";
+    }
+
+    // Auto play music (mobile unlock trick)
+    document.addEventListener("click", () => {
+      const music = document.getElementById("bgMusic");
+      music.play().catch(() => {});
+    });
+  </script>
+
+</body>
+</html>
